@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sito romantico</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #f0d070;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            padding: 2rem;
+            background: #222;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            margin: 0;
+            color: #f0d070;
+        }
+
+        section {
+            padding: 2rem;
+            animation: slideIn 1.5s ease-in-out;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+        .photo-box {
+            width: 220px;
+            height: 220px;
+            background: #111;
+            border: 2px solid #f0d070;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f0d070;
+            overflow: hidden;
+        }
+
+        .photo-box {
+            width: 220px;
+            height: 220px;
+            background: #fff0f6;
+            border: 2px solid #ff99c8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .footer {
+            padding: 1rem;
+            background: #222;
+            color: #f0d070;
+        }
+        .song-button {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: #f0d070;
+            color: #000;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .song-button:hover {
+            background: #e0c060;
+        }
+        .video-container { margin: 1rem auto; max-width: 90%; }
+        .note { margin-top: 0.5rem; font-size: 0.9rem; color: #ccc; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Per la mia dolce metà</h1>
+        <p>Insieme da <strong>236 giorni</strong></p>
+        <p>Dal 29 giugno la mia vita ha un colore diverso.</p>
+        <p>7 mesi con te, Vittoria, e ogni giorno è il mio preferito.</p>
+        <p id="countdown"></p>
+    </header>
+
+    <section>
+        <h2>10 motivi per cui ti amo</h2>
+        <ul>
+            <li>Il tuo sorriso illumina le mie giornate.</li>
+            <li>Il tuo cuore è gentile e puro.</li>
+            <li>Ridi alle mie battute anche quando non sono divertenti.</li>
+            <li>Mi sostieni sempre, anche nei momenti difficili.</li>
+            <li>Le tue mani sono il mio rifugio.</li>
+            <li>La tua voce è la mia melodia preferita.</li>
+            <li>Con te ogni giorno è un'avventura.</li>
+            <li>Maestra di dolcezza e pazienza.</li>
+            <li>Ti amo per come mi fai sentire speciale.</li>
+            <li>Perché sei semplicemente tu, unica e perfetta.</li>
+        </ul>
+    </section>
+
+    <section class="gallery">
+        <div class="photo-box"><img src="photo1.jpg" alt="Foto 1"></div>
+        <div class="photo-box"><img src="photo2.jpg" alt="Foto 2"></div>
+        <div class="photo-box"><img src="photo3.jpg" alt="Foto 3"></div>
+    </section>
+
+    <section>
+        <h2>Dedica finale</h2>
+        <p>Ogni attimo con te vale più di mille parole. Ti amo con tutto il cuore e non vedo l'ora di vivere ogni futuro momento insieme.</p>
+    </section>
+
+    <section>
+        <h2>La nostra canzone</h2>
+        <p>Ascolta il brano speciale per noi</p>
+        <div class="audio-container">
+            <audio controls>
+                <source src="./Dormiamo Insieme.mp3" type="audio/mpeg">
+                Il tuo browser non supporta l'audio HTML5.
+            </audio>
+        </div>
+        <p class="note">La canzone è inclusa direttamente nella pagina. Se non si sente, verifica che il file <code>Dormiamo Insieme.mp3</code> sia disponibile.</p>
+    </section>
+    <footer class="footer">
+        <p>&copy; Il nostro amore</p>
+    </footer>
+
+    <script>
+        // countdown to 29 June 2026
+        function updateCountdown() {
+            const target = new Date('2026-06-29T00:00:00');
+            const now = new Date();
+            const diff = target - now;
+            if (diff <= 0) {
+                document.getElementById('countdown').textContent = 'È arrivato il grande giorno!';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            document.getElementById('countdown').textContent = 
+                `Mancano ${days} giorni, ${hours} ore, ${minutes} minuti e ${seconds} secondi al 29 giugno 2026`;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
